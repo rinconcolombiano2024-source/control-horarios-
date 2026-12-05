@@ -21,8 +21,11 @@ export async function askMiIaMax({ question, locale = "es" } = {}, { env = proce
       headers: { "Content-Type": "application/json", "Accept": "application/json", Authorization: "Bearer " + token },
       body: JSON.stringify({ question: question.trim(), locale })
     });
-    if (response.status === 429) return unavailable("busy");
-    if (!response.ok || response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return unavailable("upstream");
+    if (response.status === 429 || !response.ok ||
+        response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+      await response.body?.cancel().catch(() => {});
+      return unavailable(response.status === 429 ? "busy" : "upstream");
+    }
     const reader = response.body?.getReader();
     if (!reader) return unavailable("upstream");
     const chunks = [];

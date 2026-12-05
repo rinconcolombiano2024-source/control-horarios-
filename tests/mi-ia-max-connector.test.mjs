@@ -36,3 +36,28 @@ test("service outage is nonfatal", async () => {
     assert.deepEqual(result,{available:true,answer:"Explanation"});
   }
 });
+
+test("chat releases rejected HTTP bodies and preserves the busy result", async () => {
+  for (const [status, type, reason] of [
+    [429, "application/json", "busy"],
+    [503, "application/json", "upstream"],
+    [200, "text/html", "upstream"],
+  ]) {
+    let cancellations = 0;
+    const body = new ReadableStream({
+      cancel() {
+        cancellations += 1;
+        if (status === 429) throw new Error("transport closed");
+      },
+    });
+    const result = await askMiIaMax({ question: "hello" }, {
+      env,
+      fetchImpl: async () => new Response(body, {
+        status,
+        headers: { "Content-Type": type },
+      }),
+    });
+    assert.deepEqual(result, { available: false, reason });
+    assert.equal(cancellations, 1);
+  }
+});
