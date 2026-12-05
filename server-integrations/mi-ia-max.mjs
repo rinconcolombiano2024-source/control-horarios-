@@ -13,7 +13,7 @@ export async function askMiIaMax({ question, locale = "es" } = {}, { env = proce
   if (typeof question !== "string" || !question.trim() || question.length > 1500 || !["es","pl","en"].includes(locale)) return unavailable("invalid_request");
   // Defense in depth: no credential-like strings or email addresses.
   // Caller must still remove all sensitive information before invoking.
-  if (/\b(?:seed phrase|frase semilla|private key|clave privada|password|contrase[ñn]a)\s*[:=]|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|\b(?:0x)?[a-f0-9]{64}\b/i.test(question)) return unavailable("sensitive_input");
+  if (question.includes(token) || /\b(?:seed phrase|frase semilla|private key|clave privada|password|contrase[ñn]a|api[_ -]?key|token|access[_ -]?token|refresh[_ -]?token|authorization)\s*[:=]|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|\b(?:0x)?[a-f0-9]{64}\b/i.test(question)) return unavailable("sensitive_input");
   try {
     const response = await fetchImpl(endpoint, {
       method: "POST", redirect: "error", cache: "no-store",

@@ -21,3 +21,18 @@ test("request has a fixed endpoint, no redirects and only the permitted payload"
 test("service outage is nonfatal", async () => {
   assert.deepEqual(await askMiIaMax({question:"hello"},{env,fetchImpl:async()=>{throw Error("offline")}}),{available:false,reason:"upstream"});
 });
+
+ test("explicit credentials and the configured token never leave the connector", async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls++; throw Error("unexpected network"); };
+  for (const question of ["api_key: fixture-key", "API key = fixture-key", "token: fixture-token", "access_token=fixture-token", "refresh-token: fixture-token", "Authorization: Bearer fixture-token", "Unlabelled " + env.RC_HORARIOS_IA_TOKEN]) {
+    assert.deepEqual(await askMiIaMax({question},{env,fetchImpl}),{available:false,reason:"sensitive_input"});
+  }
+  assert.equal(calls,0);
+});
+ test("ordinary questions about tokens and API keys remain permitted", async () => {
+  for (const question of ["What is an API key?", "Explain token usage"]) {
+    const result = await askMiIaMax({question},{env,fetchImpl:async()=>new Response(JSON.stringify({answer:"Explanation"}),{headers:{"Content-Type":"application/json"}})});
+    assert.deepEqual(result,{available:true,answer:"Explanation"});
+  }
+});
