@@ -61,3 +61,17 @@ test("chat releases rejected HTTP bodies and preserves the busy result", async (
     assert.equal(cancellations, 1);
   }
 });
+
+test("chat rejects partial or uncompleted responses and never returns its credential", async () => {
+  const cases = [[202, "Accepted"], [206, "Partial"], [200, "Reflected " + env.RC_HORARIOS_IA_TOKEN]];
+  for (const [status, answer] of cases) {
+    const result = await askMiIaMax({ question: "Can you help?" }, {
+      env,
+      fetchImpl: async () => new Response(JSON.stringify({ answer }), {
+        status,
+        headers: { "Content-Type": "application/json" }
+      }),
+    });
+    assert.deepEqual(result, { available: false, reason: "upstream" });
+  }
+});

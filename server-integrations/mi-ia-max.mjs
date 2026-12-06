@@ -21,7 +21,7 @@ export async function askMiIaMax({ question, locale = "es" } = {}, { env = proce
       headers: { "Content-Type": "application/json", "Accept": "application/json", Authorization: "Bearer " + token },
       body: JSON.stringify({ question: question.trim(), locale })
     });
-    if (response.status === 429 || !response.ok ||
+    if (response.status !== 200 ||
         response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
       await response.body?.cancel().catch(() => {});
       return unavailable(response.status === 429 ? "busy" : "upstream");
@@ -40,7 +40,8 @@ export async function askMiIaMax({ question, locale = "es" } = {}, { env = proce
       }
     } finally { reader.releaseLock(); }
     const result = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)));
-    if (typeof result?.answer !== "string" || !result.answer.trim() || result.answer.length > 2000) return unavailable("upstream");
+    if (typeof result?.answer !== "string" || !result.answer.trim() ||
+        result.answer.length > 2000 || result.answer.includes(token)) return unavailable("upstream");
     return { available: true, answer: result.answer.trim() };
   } catch { return unavailable("upstream"); }
 }
