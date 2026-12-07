@@ -22,3 +22,11 @@ h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5.5rem); letter-spacing: -.065em; 
 .language-switcher a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .status-grid div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 360px) { main { padding: 12px; } .foundation-card { padding: 20px; } h1 { font-size: clamp(2rem, 10vw, 2.5rem); overflow-wrap: anywhere; } }
+
+/* Accessible interface refinements: 2026-12-07. */
+.foundation-card, .status-grid, .language-switcher { min-width: 0; }
+.lede, .status-grid dd { overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  .language-switcher a[aria-current="page"] { border: 2px solid Highlight; }
+  .language-switcher a:focus-visible { outline-color: Highlight; }
+}
