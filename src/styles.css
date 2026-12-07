@@ -15,3 +15,10 @@ h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5.5rem); letter-spacing: -.065em; 
 .language-switcher a { padding: 8px 11px; border-radius: 9px; color: var(--green); font-size: .82rem; font-weight: 800; text-decoration: none; }
 .language-switcher a[aria-current="page"] { background: var(--mint); }
 @media (max-width: 560px) { .status-grid { grid-template-columns: 1fr; } }
+
+/* Preserve legibility at narrow widths and enlarged browser text. */
+.language-switcher { flex-wrap: wrap; }
+.language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+.language-switcher a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.status-grid div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 360px) { main { padding: 12px; } .foundation-card { padding: 20px; } h1 { font-size: clamp(2rem, 10vw, 2.5rem); overflow-wrap: anywhere; } }

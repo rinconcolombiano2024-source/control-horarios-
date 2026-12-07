@@ -1,9 +1,14 @@
+import { useEffect } from "react";
 import { getDictionary, isSupportedLanguage } from "../i18n";
 
 export function App() {
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang") ?? undefined;
   const language = isSupportedLanguage(requestedLanguage) ? requestedLanguage : "es";
   const t = getDictionary(language);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   return (
     <main>
