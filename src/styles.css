@@ -28,7 +28,7 @@ h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5.5rem); letter-spacing: -.065em; 
 .lede, .status-grid dd { overflow-wrap: anywhere; }
 @media (forced-colors: active) {
   .language-switcher a[aria-current="page"] { border: 2px solid Highlight; }
-  .language-switcher a:focus-visible { outline-color: Highlight; }
+  .language-switcher a:focus-visible, .shift-preview-fields input:focus-visible { outline-color: Highlight; }
 }
 
 .shift-preview { margin-top: 24px; padding: 18px; border: 1px solid #dfe8e4; border-radius: 16px; }
@@ -36,6 +36,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5.5rem); letter-spacing: -.065em; 
 .shift-preview p { margin: 0 0 16px; color: #4e655e; line-height: 1.5; font-size: .9rem; }
 .shift-preview-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); gap: 12px; }
 .shift-preview-fields label { display: grid; gap: 6px; min-width: 0; font-size: .85rem; font-weight: 700; }
-.shift-preview-fields input { min-width: 0; width: 100%; min-height: 44px; padding: 8px; font: inherit; color: var(--ink); background: white; border: 1px solid #9bb9ad; border-radius: 8px; }
+.shift-preview-fields input { min-width: 0; width: 100%; min-height: 44px; padding: 8px; font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--ink); background: white; border: 1px solid #9bb9ad; border-radius: 8px; }
 .shift-preview-fields input:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .shift-preview-result { display: grid; gap: 5px; background: var(--mint); border-radius: 10px; padding: 12px; margin-top: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
